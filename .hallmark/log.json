@@ -1,0 +1,62 @@
+[
+ {
+  "shape": "scroll-driven flight",
+  "theme": "custom",
+  "axes": "dark/display-heavy/chromatic-copper",
+  "hero": "full-bleed canvas rail, head top-left",
+  "nav": "wordmark, six links, Conrad ID, not sticky",
+  "footer": "entry facts list",
+  "imagery": "diagrams",
+  "photos": [],
+  "entry": "scroll-scrubbed launch",
+  "fingerprint": "dark/scroll-canvas/pinned-parts/stats/list/timeline",
+  "sections": [
+   "hero",
+   "problem",
+   "rail",
+   "stats",
+   "innovators",
+   "log",
+   "questions",
+   "submission",
+   "footer"
+  ],
+  "signature": "scroll charges and fires the rail; the camera rides the rocket past five planets",
+  "waived": [
+   "80",
+   "79"
+  ],
+  "prompt": "Conrad submission: rocket fired from railgun carries the reader to each section, stats slide, performant",
+  "date": "2026-12-06",
+  "mode": "build"
+ },
+ {
+  "shape": "flight log",
+  "theme": "custom",
+  "axes": "dark/display-heavy/chromatic-copper",
+  "hero": "full-bleed canvas launch diagram, head top-left",
+  "nav": "wordmark, five links, Conrad ID, not sticky",
+  "footer": "entry facts list",
+  "imagery": "diagrams",
+  "photos": [],
+  "entry": "canvas launch",
+  "fingerprint": "dark/flight-spine/diagram/list/timeline/doc-rows",
+  "sections": [
+   "hero",
+   "problem",
+   "rail",
+   "innovators",
+   "log",
+   "questions",
+   "submission",
+   "footer"
+  ],
+  "signature": "railgun fires a rocket toward the Moon; the same rocket rides the page with a live distance from Earth",
+  "waived": [
+   "80"
+  ],
+  "prompt": "Conrad Challenge submission site for orbital railguns",
+  "date": "2026-12-06",
+  "mode": "build"
+ }
+]
