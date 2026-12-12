@@ -1,10 +1,10 @@
 /* Hallmark · shape: scroll-driven flight, each section a stop the rocket carries you to · genre: atmospheric · theme: custom · job: read the submission (judges) · idea: "the scroll is the launch: you charge the rail, fire it, and ride the rocket past the planets to each part of the entry" · vibe: "orbit-black, sunlit hardware, copper rails, engineered calm"
  * paper: oklch(14.5% 0.018 258) · accent: oklch(73% 0.135 55) rail copper · display: Panchang 600 · body: Onest · outlier: JetBrains Mono, the rocket equation and the distance readout only · hero: full-bleed canvas, the rail low across the screen, head top-left · nav: wordmark, six section links, the Conrad entry ID, not sticky · footer: entry facts as a list · imagery: none; the concept drawn as one scroll-driven diagram (rail, rocket, planets) · signature: scrolling charges the rail part by part, fires it, and the camera rides the rocket past the Moon, Mars, Jupiter, Saturn and Neptune
- * axes: dark/display-heavy/chromatic-copper · posture: restrained, copper signal; planet and sky colours live only in the canvas · contrast: pass · fold: pass · copy: placeholders by request, every one in src/content.js · v2.0.0 */
+ * axes: dark/display-heavy/chromatic-copper · posture: restrained, copper signal; planet and sky colours live only in the canvas · contrast: pass · fold: pass · copy: placeholders by request, every one in src/content.js · redesign: polish (2026-12-12: favicon, share meta, narrow-screen nav row, current-section link, rail-part contrast, quieter placeholders) · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, one canvas carries the whole page; sprites built once per size, pooled particles, render only on change, 30fps idle, stopped when hidden, a still scene under reduced motion */
 /* Hallmark · waive 80 · the canvas is one labelled diagram of the orbital rail and its flight · the user asked for the launch and the flight animated, and there is no photograph of a system that does not exist yet */
 /* Hallmark · waive 79 · the space under the hero text holds the canvas rail, station and Earth's limb · the rail is the hero's visual, painted in a canvas the render check cannot read */
-/* Hallmark · dismissed 49 · the pause toggle carries white-space: nowrap in .flight__toggle; the static check reads the Vue template only */
+/* Hallmark · note: no pause control, removed at the owner's request on 2026-12-12; the scene moves with the scroll and a slow drift, stops when the tab is hidden, and holds still under prefers-reduced-motion */
 /* Hallmark · finish-review: in-thread · 5 findings · 5 resolved (rail under the text at stages 1 and 2, launch finishing on the stats slide, readout over the stats, parts list covering the launch on phones, cruise rocket under the pause control) · perf: 60fps through the full scroll at 4x CPU throttle, 1440 and 390 */
 @import "tailwindcss";
 @import "./styles/tokens.css";
@@ -17,7 +17,7 @@ sub { font-size: 0.55em; vertical-align: baseline; position: relative; top: 0.28
 
 /* ---------- placeholders ---------- */
 .fill {
-  padding: 0 0.3em; border: 1px dashed var(--color-muted); border-radius: 3px; color: var(--color-muted);
+  padding: 0 0.3em; border: 1px dashed var(--color-rule); border-radius: 3px; color: var(--color-muted);
   font-family: var(--font-body); font-weight: 400; letter-spacing: 0;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
@@ -42,25 +42,12 @@ sub { font-size: 0.55em; vertical-align: baseline; position: relative; top: 0.28
 /* ---------- the flight canvas, fixed behind everything ---------- */
 .flight__canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
 .flight__hud {
-  position: fixed; right: calc(max(0px, 50% - var(--container) / 2) + var(--gutter) + 168px); bottom: var(--space-lg); z-index: var(--z-sticky);
+  position: fixed; right: calc(max(0px, 50% - var(--container) / 2) + var(--gutter)); bottom: var(--space-lg); z-index: var(--z-sticky);
   display: grid; gap: var(--space-3xs); text-align: right; pointer-events: none; opacity: 0; transition: opacity var(--dur-long) var(--ease-out);
 }
 .flight__hud.is-on { opacity: 1; }
 .flight__km { font: 400 var(--text-sm)/1.3 var(--font-outlier); color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .flight__where { font-size: var(--text-xs); line-height: 1.3; color: var(--color-muted); }
-.flight__toggle {
-  position: fixed; right: calc(max(0px, 50% - var(--container) / 2) + var(--gutter)); bottom: var(--space-lg); z-index: var(--z-sticky);
-  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md);
-  border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink-2);
-  font-size: var(--text-sm); white-space: nowrap; cursor: pointer;
-  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-}
-.flight__toggle:hover { color: var(--color-ink); border-color: var(--color-muted); }
-.flight__toggle:active { transform: translateY(1px); }
-.flight__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.flight__toggle:disabled { opacity: 0.55; cursor: not-allowed; }
-html:not(.js) .flight__toggle { display: none; }
-@media (prefers-reduced-motion: reduce) { .flight__toggle { display: none; } }
 
 .nav, main, .footer { position: relative; z-index: 1; }
 
@@ -72,8 +59,15 @@ html:not(.js) .flight__toggle { display: none; }
 .nav__links { display: flex; gap: var(--space-lg); margin-left: auto; }
 .nav__links a { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .nav__links a:hover { color: var(--color-ink); }
+.nav__links a[aria-current] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.5em; }
 .nav__entry { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
-@media (max-width: 64rem) { .nav__links { display: none; } .nav__entry { margin-left: auto; } }
+@media (max-width: 64rem) {
+  .nav__inner { flex-wrap: wrap; row-gap: 0; min-height: 0; padding-top: var(--space-lg); }
+  .nav__entry { margin-left: auto; }
+  .nav__links { order: 3; flex-basis: 100%; margin: 0 calc(-1 * var(--gutter)); padding: var(--space-sm) var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a { padding-block: var(--space-xs); }
+}
 @media (max-width: 30rem) { .nav__entry { display: none; } }
 
 /* ---------- stages ---------- */
@@ -113,9 +107,11 @@ html:not(.js) .flight__toggle { display: none; }
 
 /* ---------- the rail, part by part ---------- */
 .parts { display: grid; gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
-.parts__item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; opacity: 0.45; transition: opacity var(--dur-long) var(--ease-out); }
-.parts__item.is-active, .parts__item.is-done { opacity: 1; }
-.parts__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--color-ink-2); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.parts__item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; color: var(--color-muted); transition: color var(--dur-long) var(--ease-out); }
+.parts__item .parts__what { color: var(--color-muted); transition: color var(--dur-long) var(--ease-out); }
+.parts__item.is-active, .parts__item.is-done { color: var(--color-ink); }
+.parts__item.is-active .parts__what, .parts__item.is-done .parts__what { color: var(--color-ink-2); }
+.parts__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .is-active .parts__num { border-color: var(--color-accent); color: var(--color-accent); }
 .is-done .parts__num { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
 .parts__name { font: 600 var(--text-title)/1.2 var(--font-display); }
@@ -125,7 +121,7 @@ html:not(.js) .flight__toggle { display: none; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); margin: var(--space-2xl) 0 0; }
 .stat { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-xs); }
 .stat__value { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs); font: 600 var(--text-display-s)/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.stat__value .fill { font-size: var(--text-lg); padding-block: 0.15em; }
+.stat__value .fill { font-size: var(--text-lg); line-height: 1; padding-block: 0.2em; }
 .stat__unit { font: 400 var(--text-lg)/1 var(--font-body); color: var(--color-accent); }
 .stat__label { font-size: var(--text-sm); color: var(--color-ink-2); }
 

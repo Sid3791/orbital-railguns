@@ -1,13 +1,11 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { Pause, Play } from 'lucide-vue-next'
 import { createFlight, FIRE_END } from '../scene/flight.js'
 import { stops } from '../content.js'
 import { formatKm } from '../format.js'
 
 const emit = defineEmits(['part'])
 const canvas = ref(null)
-const held = ref(false)
 const km = ref('')
 const where = ref('')
 const inFlight = ref(false)
@@ -38,11 +36,6 @@ onMounted(() => {
   })
 })
 onBeforeUnmount(() => flight?.destroy())
-
-function toggle() {
-  held.value = !held.value
-  flight?.setHeld(held.value)
-}
 </script>
 
 <template>
@@ -57,10 +50,5 @@ function toggle() {
       <span class="flight__km">{{ km }}</span>
       <span class="flight__where">{{ where }}</span>
     </div>
-    <button type="button" class="flight__toggle" :aria-pressed="held" @click="toggle">
-      <Pause v-if="!held" :size="16" aria-hidden="true" />
-      <Play v-else :size="16" aria-hidden="true" />
-      <span>{{ held ? 'Play motion' : 'Pause motion' }}</span>
-    </button>
   </div>
 </template>

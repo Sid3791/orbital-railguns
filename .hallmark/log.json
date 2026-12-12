@@ -1,5 +1,18 @@
 [
  {
+  "mode": "redesign",
+  "depth": "polish",
+  "scope": "page",
+  "theme": "custom",
+  "shape": "scroll-driven flight",
+  "prompt": "polish without changing the look: favicon, share meta, narrow nav row, current-section link, rail-part contrast, quieter placeholders, dead weight removed",
+  "waived": [
+   "80",
+   "79"
+  ],
+  "date": "2026-12-12"
+ },
+ {
   "shape": "scroll-driven flight",
   "theme": "custom",
   "axes": "dark/display-heavy/chromatic-copper",

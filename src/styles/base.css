@@ -1,3 +1,4 @@
+/* Hallmark · the stamp for this page is the head of src/style.css; this file is the scaffold base it imports */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }

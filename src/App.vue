@@ -14,6 +14,7 @@ const links = [
 ]
 const statusWord = { done: 'Done', now: 'In progress', next: 'Next' }
 const part = ref(-1)
+const current = ref('')
 
 // "Fire the rail": a long, eased scroll so the launch plays out on its own.
 let flying = 0
@@ -42,7 +43,7 @@ function flyTo(e, id) {
 
 // Count-up for any stat that holds a real number.
 const shown = ref(stats.map((s) => (typeof s.value === 'number' ? 0 : null)))
-let io
+let io, here
 onMounted(() => {
   const grid = document.querySelector('.stats')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -64,8 +65,15 @@ onMounted(() => {
     if (en.isIntersecting) { en.target.classList.add('is-in'); reveal.unobserve(en.target) }
   }), { rootMargin: '0px 0px -15% 0px' })
   document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el))
+
+  // Mark the nav link for the section in the middle of the screen.
+  const ids = new Set(links.map((l) => l.id))
+  here = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) current.value = ids.has(en.target.id) ? en.target.id : ''
+  }), { rootMargin: '-50% 0px -50% 0px' })
+  document.querySelectorAll('[data-stage]').forEach((el) => here.observe(el))
 })
-onBeforeUnmount(() => io?.disconnect())
+onBeforeUnmount(() => { io?.disconnect(); here?.disconnect() })
 
 const fmt = (v, i) => {
   const s = stats[i].value
@@ -82,7 +90,7 @@ const fmt = (v, i) => {
     <div class="container nav__inner">
       <a class="wordmark" href="#top" aria-label="Orbital Railguns, back to the top">{{ team.name }}</a>
       <nav class="nav__links" aria-label="Sections">
-        <a v-for="l in links" :key="l.id" :href="`#${l.id}`" @click="flyTo($event, l.id)">{{ l.label }}</a>
+        <a v-for="l in links" :key="l.id" :href="`#${l.id}`" :aria-current="current === l.id ? 'true' : undefined" @click="flyTo($event, l.id)">{{ l.label }}</a>
       </nav>
       <p class="nav__entry">Conrad entry <Txt :v="team.conradId" /></p>
     </div>
