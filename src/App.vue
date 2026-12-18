@@ -88,7 +88,7 @@ const fmt = (v, i) => {
 
   <header class="nav">
     <div class="container nav__inner">
-      <a class="wordmark" href="#top" aria-label="Orbital Railguns, back to the top">{{ team.name }}</a>
+      <a class="wordmark" href="#top" aria-label="VMAX, back to the top">{{ team.name }}</a>
       <nav class="nav__links" aria-label="Sections">
         <a v-for="l in links" :key="l.id" :href="`#${l.id}`" :aria-current="current === l.id ? 'true' : undefined" @click="flyTo($event, l.id)">{{ l.label }}</a>
       </nav>

@@ -3,7 +3,7 @@
 export const fill = (text) => ({ fill: true, text })
 
 export const team = {
-  name: 'Orbital Railguns',
+  name: 'VMAX',
   conradId: fill('Conrad ID'),
   school: fill('School name, city'),
   category: fill('Conrad category'),
